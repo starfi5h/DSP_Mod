@@ -85,6 +85,7 @@ After running the game once with the mod installed, a config file will be genera
 | `FixMechaAtSpeedUp` | When sped up, keep the double-tap take-off window, walking/flying energy cost, Shift+rotate speed of miners and the climb into space as at 1x. Not applied in multiplayer. | `true` |
 | `MaxSpeedupScale` | Maximum game speed multiplier for the speedup button. | `10` |
 | `MaxSimulationSpeed` | In outer space, shift-click to set the simulation speed to this value. | `10.0` |
+| `ShowFrameSpeedText` | "Show the frame-rate text below the speed-up button | `false` |
 | `StatusTextHeightOffset` | Height of Status text relative to auto save text. | `100` |
 | `StatusTextPause` | Status text when in pause mode. | `Bullet Time` |
 
@@ -193,6 +194,7 @@ After running the game once with the mod installed, a config file will be genera
 | `FixMechaAtSpeedUp` | 加速时让双击起飞的判定时间、行走/飞行耗能、Shift+旋转采矿机的速度和进入太空时的爬升保持与 1 倍速相同。联机时不生效。 | `true` |
 | `MaxSpeedupScale` | 加速按钮的最大游戏速度倍率。 | `10` |
 | `MaxSimulationSpeed` | 在外太空时,可以shift+点击快速达到此指定倍率 | `10.0` |
+| `ShowFrameSpeedText` | 在加速按钮下方显示帧速度文字 | `false` |
 | `StatusTextHeightOffset` | 状态提示相对于自动存档提示的高度。 | `100` |
 | `StatusTextPause` | 暂停时的状态提示文字。 | `Bullet Time` |
 

@@ -1,11 +1,15 @@
 ## Changelog
 
-#### v1.6.0 (DSP-0.10.35)  
+#### v1.6.0 (DSP-0.10.35.29146)  
+
 \- Add preset speed-slot hotkeys: `KeySliderSpeed` (Ctrl+End, restore the memorized slider speed), `KeyFullSpeed` (Ctrl+Home, standard 1x speed, memorizes the slider value), `KeyFrameRate` (Ctrl+Ins, last frame-rate setting). New configs: `Speed`:`SliderSpeed`, `Speed`:`FrameRate`.  
-\- The bottom-right speed indicator now shows the actual speed together with the frame speed below the speed-up buttons (for example `60F/s 1x`); it is hidden while paused.  
-\- 新增预设档位热键：`KeySliderSpeed`（Ctrl+End，恢复记忆的滑块值）、`KeyFullSpeed`（Ctrl+Home，100% 速度档，自动记忆滑块值）、`KeyFrameRate`（Ctrl+Ins，帧速率档）。新增配置：`Speed`:`SliderSpeed`、`Speed`:`FrameRate`。
-- 暂停恢复精确化：帧速率档暂停后再按 Pause，精确回到 FrameRate 的帧速率（不再退化为滑块等效百分比）。  
-\- 右下角速度指示移至加速按钮下方，同时显示实际速度与帧速度（例如 `60F/s 1x`）；暂停时隐藏。  
+\- Add new config `ShowFrameSpeedText`: Show the frame-rate text below the speed-up button (Default: false)  
+\- Add new config `FixMechaAtSpeedUp`: Keep the mecha on real time when the game is sped up: double-tap take-off window, walking/flying energy cost, Shift+rotate speed of miners, climb when entering space.  
+\- 新增预设档位热键：`KeySliderSpeed`（Ctrl+End，恢复记忆的滑块值）、`KeyFullSpeed`（Ctrl+Home，100% 速度档，自动记忆滑块值）、`KeyFrameRate`（Ctrl+Ins，帧速率档）。新增配置：`Speed`:`SliderSpeed`、`Speed`:`FrameRate`。  
+\- 暂停恢复精确化：帧速率档暂停后再按 Pause，精确回到 FrameRate 的帧速率（不再退化为滑块等效百分比）。  
+\- 添加新配置项 `ShowFrameSpeedText`: 在加速按钮下方显示帧速度文字 (默认关闭)  
+\- 添加新配置项 `FixMechaAtSpeedUp`: 加速时让机甲保持真实时间：双击起飞的判定时间、行走/飞行耗能、Shift+旋转采矿机的速度、进入太空时的爬升  
+Credit: TTenYX, luojiesi     
 
 #### v1.5.14 (DSP-0.10.34.28529)  
 \- Add `KeyImmediateSave` hotkey for immediate auto save. Default: F10 + LeftControl + LeftAlt   

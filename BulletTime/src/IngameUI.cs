@@ -338,7 +338,9 @@ namespace BulletTime
             // 帧速度：加速按钮下方
             if (frameSpeedText != null)
             {
-                frameSpeedText.text = FormatFrameRate(EffectiveFrameRate());
+                frameSpeedText.text = BulletTimePlugin.ShowFrameSpeedText.Value
+                    ? FormatFrameRate(EffectiveFrameRate())
+                    : "";
             }
         }
 

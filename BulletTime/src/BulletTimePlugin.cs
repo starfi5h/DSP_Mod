@@ -41,6 +41,7 @@ namespace BulletTime
         public static ConfigEntry<float> FrameRate;
         public static ConfigEntry<float> SliderSpeed;
 
+        public static ConfigEntry<bool> ShowFrameSpeedText;
         public static ConfigEntry<int> StatusTextHeightOffset;
         public static ConfigEntry<string> StatusTextPause;
         public static ConfigEntry<bool> EnableMechaFunc;
@@ -72,6 +73,7 @@ namespace BulletTime
             StartingSpeed = Config.Bind("Speed", "StartingSpeed", 100f, new ConfigDescription("Game speed when the game begin (0-100)\n游戏开始时的游戏速度 (0-100)", new AcceptableValueRange<float>(0f, 100f)));
             FrameRate = Config.Bind("Speed", "FrameRate", 60f, new ConfigDescription("Actual speed of the frame-rate preset, in frames per second (0.06-6000 = 0.001x-100x). Adjusted in game, saved automatically and kept across saves\n帧速率档的实际设定速率，单位为帧每秒（0.06-6000，对应 0.001x-100x）。游戏内调整后自动保存，跨存档保持", new AcceptableValueRange<float>(0.06f, 6000f)));
             SliderSpeed = Config.Bind("Speed", "SliderSpeed", 100f, new ConfigDescription("Slider value of the slider preset in percent (1-100). Memorized automatically by Ctrl+Home, saved and kept across saves\n滑块减速模式的速度百分比（1-100）。按 Ctrl+Home 时自动记忆当前滑块值，自动保存，跨存档保持", new AcceptableValueRange<float>(1f, 100f)));
+            ShowFrameSpeedText = Config.Bind("UI", "ShowFrameSpeedText", false, "Show the frame-rate text below the speed-up button\n在加速按钮下方显示帧速度文字");
             StatusTextHeightOffset = Config.Bind("UI", "StatusTextHeightOffset", 100, "Height of Status text relative to auto save text\n状态提示相对于自动存档提示的高度");
             StatusTextPause = Config.Bind("UI", "StatusTextPause", "Bullet Time", "Status text when in pause mode\n暂停时的状态提示文字");
             MaxSpeedupScale = Config.Bind("UI", "MaxSpeedupScale", 10, "Maximum game speed multiplier for speedup button\n加速按钮的最大游戏速度倍率");
@@ -83,6 +85,7 @@ namespace BulletTime
             GameStateManager.LastSliderSpeed = SliderSpeed.Value;
             // 配置管理器/cfg 手改时，即时同步到对应档位记忆值
             FrameRate.SettingChanged += (s, e) => GameStateManager.LastFrameRate = FrameRate.Value;
+            ShowFrameSpeedText.SettingChanged += (s, e) => IngameUI.SetSpeedRatioText();
             SliderSpeed.SettingChanged += (s, e) => GameStateManager.LastSliderSpeed = SliderSpeed.Value;
         }
 
