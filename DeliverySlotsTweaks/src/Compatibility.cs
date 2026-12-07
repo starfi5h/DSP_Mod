@@ -20,6 +20,7 @@ namespace DeliverySlotsTweaks
             UnlimitedFoundations_Patch.Init(harmony);
             Nebula_Patch.Init(harmony);
             FractionateEverything_Patch.Init();
+            ProjectOrbitalRing_Patch.Init(harmony);
         }
 
         public static class Auxilaryfunction_Patch
@@ -256,6 +257,48 @@ namespace DeliverySlotsTweaks
                 {
                     Plugin.Log.LogInfo("Disable UseLogisticSlots functions as FractionateEverything mod exist!");
                     IsDeliveryPackageModExist = true;
+                }
+            }
+        }
+
+        public static class ProjectOrbitalRing_Patch
+        {
+            public const string GUID = "org.ProfessorCat305.OrbitalRing";
+
+            public static void Init(Harmony harmony)
+            {
+                if (!Plugin.UseLogisticSlots.Value || IsDeliveryPackageModExist) return;
+
+                try
+                {
+                    if (!BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue(GUID, out var pluginInfo)) return;
+                    Assembly assembly = pluginInfo.Instance.GetType().Assembly;
+                    Type classType = assembly.GetType("ProjectOrbitalRing.Patches.Logic.CurvatureLogistics.CurvatureLogistics");
+                    if (classType == null) return;
+
+                    var getItemCountTranspiler = new HarmonyMethod(typeof(DeliveryPackagePatch).GetMethod(nameof(DeliveryPackagePatch.UIBuildMenu_Transpiler)));
+                    var takeTailItemsTranspiler = new HarmonyMethod(typeof(DeliveryPackagePatch).GetMethod(nameof(DeliveryPackagePatch.CheckBuildConditions_Transpiler)));
+
+                    var entityPrePatch = AccessTools.Method(classType, "PlanetFactory_EntityAutoReplenishIfNeeded_PrePatch");
+                    if (entityPrePatch != null)
+                    {
+                        harmony.Patch(entityPrePatch, null, null, getItemCountTranspiler);
+                        harmony.Patch(entityPrePatch, null, null, takeTailItemsTranspiler);
+                    }
+
+                    var stationPrePatch = AccessTools.Method(classType, "PlanetFactory_StationAutoReplenishIfNeeded_Patch");
+                    if (stationPrePatch != null)
+                    {
+                        harmony.Patch(stationPrePatch, null, null, getItemCountTranspiler);
+                        harmony.Patch(stationPrePatch, null, null, takeTailItemsTranspiler);
+                    }
+
+                    Plugin.Log.LogInfo("ProjectOrbitalRing compatibility patched.");
+                }
+                catch (Exception e)
+                {
+                    Plugin.Log.LogWarning("ProjectOrbitalRing compatibility failed!");
+                    Plugin.Log.LogWarning(e);
                 }
             }
         }
