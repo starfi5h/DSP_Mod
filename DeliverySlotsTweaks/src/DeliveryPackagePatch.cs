@@ -385,8 +385,8 @@ namespace DeliverySlotsTweaks
 			{
 				int count = 1; // Match the count to target positions of TakeTailItems for each functions
 				if (__originalMethod.DeclaringType.Name == "BuildTool_BlueprintPaste" && __originalMethod.Name == "CreatePrebuilds") count = 2;
-				else if (__originalMethod.Name == "StationAutoReplenishIfNeeded") count = 2;
-				else if (__originalMethod.Name == "EntityAutoReplenishIfNeeded") count = 3;
+				else if (__originalMethod.Name == "StationAutoReplenishIfNeeded" || __originalMethod.Name == "PlanetFactory_StationAutoReplenishIfNeeded_Patch") count = 2;
+				else if (__originalMethod.Name == "EntityAutoReplenishIfNeeded" || __originalMethod.Name == "PlanetFactory_EntityAutoReplenishIfNeeded_PrePatch") count = 3;
 
 				var codeMacher = new CodeMatcher(instructions).End();
 				for (int i = 0; i < count; i++)
