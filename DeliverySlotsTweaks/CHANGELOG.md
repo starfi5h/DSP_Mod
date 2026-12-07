@@ -1,5 +1,8 @@
 ## Changelog
 
+#### v1.5.20 (DSP-0.10.35.29659)
+- Add Project Orbital Ring compatibility for auto-replenish (credit: varazir)  
+
 #### v1.5.19 (DSP-0.10.35.29088)
 - Update UXAssist compat to v1.6.0  
 - Update CheatEnabler compat to v2.4.5  

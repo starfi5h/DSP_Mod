@@ -77,7 +77,8 @@ UXAssist(1.6.0): 自动配置物流站也会使用物流栏位的物品填充
 Multifunction_mod(3.4.5), CheatEnabler(2.4.5): 建筑师模式开启时, 工具列将显示建筑数目为999并且不再消耗  
 NebulaMultiplayerMod(0.9.0): 其他玩家发起的建筑事件不会消耗本地背包中的建筑  
 FractionateEverything(2.2.1): 万物分馏mod存在时不再套用使用物流清单相关修改, 避免冲突  
-
+OrbitalRing(1.0.26): 自动补充功能也会使用物流栏位的物品  
+  
 BuildBarTool(1.0.1): 第二建造栏未支援此mod的功能  
 可能会和改机甲物流背包的mod冲突  
 
